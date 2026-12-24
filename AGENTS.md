@@ -1,8 +1,8 @@
-# se-skills
+## se-skills
 
 Personal software engineering skills, meant to work in any repo and at any company.
 
-## Rules for editing skills
+#### Rules for editing skills
 
 - One folder per skill: `skills/<name>/SKILL.md`. The folder name matches the `name` field.
 - No company, repo, or project details: no internal names, paths, URLs, or domain terms. Tool and technology names are fine.
@@ -11,6 +11,6 @@ Personal software engineering skills, meant to work in any repo and at any compa
 - Refer to other skills by name. Skills outside this repo are optional: the skill must still work without them.
 - All `review-*` skills follow [the shared review contract](skills/review-orchestrator/references/review-skill.md).
 
-## Git
+#### Git
 
 - Commit only after the user approves the changes.

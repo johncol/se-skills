@@ -2,7 +2,7 @@
 
 Software engineering skills. Current setup for GH copilot only.
 
-### Set up a new machine
+#### Set up a new machine
 
 1. Clone the repo:
 
@@ -22,7 +22,7 @@ Software engineering skills. Current setup for GH copilot only.
    npx skills@latest add xixu-me/skills --skill github-actions-docs -g -a github-copilot
    ```
 
-### Add or change a skill
+#### Add or change a skill
 
 Create or edit `skills/<name>/SKILL.md`, then start a new Copilot session. See [AGENTS.md](AGENTS.md) for the rules.
 
