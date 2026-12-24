@@ -14,4 +14,3 @@ Personal software engineering skills, meant to work in any repo and at any compa
 ## Git
 
 - Commit only after the user approves the changes.
-- Never push. The user pushes.

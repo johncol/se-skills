@@ -1,23 +1,19 @@
-# se-skills
+## se-skills
 
-My software engineering skills for [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli).
+Software engineering skills. Current setup for GH copilot only.
 
-Copilot reads them straight from this folder, so there is no install or sync step.
-
-## Set up a new machine
+### Set up a new machine
 
 1. Clone the repo:
 
    ```sh
-   git clone git@github-personal.com:johncol/se-skills.git ~/ReposJohn/se-skills
+   git clone git@github.com:johncol/se-skills.git REPOS_FOLDER/se-skills
    ```
-
-   `github-personal.com` is an SSH host alias in `~/.ssh/config`. Without it, use `github.com`.
 
 2. Register the folder:
 
    ```sh
-   copilot skill add ~/ReposJohn/se-skills/skills
+   copilot skill add REPOS_FOLDER/se-skills/skills
    ```
 
 3. Optional, used by `review-github-actions`:
@@ -26,7 +22,7 @@ Copilot reads them straight from this folder, so there is no install or sync ste
    npx skills@latest add xixu-me/skills --skill github-actions-docs -g -a github-copilot
    ```
 
-## Add or change a skill
+### Add or change a skill
 
 Create or edit `skills/<name>/SKILL.md`, then start a new Copilot session. See [AGENTS.md](AGENTS.md) for the rules.
 
