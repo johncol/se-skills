@@ -34,7 +34,7 @@ Otherwise, resolve the scope yourself:
 - You can point to it in the code and say what goes wrong. No speculation.
 - You are sure the rule applies. If not, check one of your skill's authoritative sources. If still unsure, leave it out.
 - No linter, formatter, or type check that the repo runs already reports it.
-- It is in hand-written code. Skip lockfiles, vendored code, and generated files, unless a generated file was edited by hand.
+- It is in hand-written code. Skip lockfiles, vendored code, and generated files, unless your skill covers them or a generated file was edited by hand.
 
 **Repo conventions**
 - Read the repo guidance first: `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `.github/instructions/*.md`, and lint and formatter configs.

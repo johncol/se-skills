@@ -1,6 +1,6 @@
 ---
 name: review-orchestrator
-description: 'Review code changes by dispatching domain-specific review skills (clean code, TypeScript, React, CSS, accessibility, ...) to parallel subagents and merging their findings into one report. Use when asked to review my changes, code review this, or run a review, and when another skill needs a review. Report only; never edits code.'
+description: 'Review code changes by dispatching domain-specific review skills (clean code, security, TypeScript, React, CSS, accessibility, ...) to parallel subagents and merging their findings into one report. Use when asked to review my changes, code review this, or run a review, and when another skill needs a review. Report only; never edits code.'
 argument-hint: 'Optional: commits, range, or files to focus on. Default: all changes not yet on the default branch, including uncommitted work.'
 ---
 
@@ -19,6 +19,7 @@ Run a reviewer when a changed file matches `Files`, or when an added, changed, o
 | Skill | Files | Diff signals | Skip when |
 |-------|-------|--------------|-----------|
 | `review-clean-code` | Any source code or test file, in any language | — | — |
+| `review-security` | Any source code or script; `package.json`, lockfiles, and package manager config; `.env*`; CI workflows; `Dockerfile*`, Compose, Kubernetes, and Terraform files; server, proxy, and header config | Auth, session, cookie, token, or permission code; request input, queries, `exec`, `eval`; raw HTML, redirects, `fetch(` with a variable URL; CORS, CSP; crypto, `Math.random`; uploads; secrets or public environment variables; `postinstall`; LLM or tool calls; removed checks | Only styles, docs, images, or static markup changed |
 | `review-typescript` | `*.ts`, `*.tsx`, `*.mts`, `*.cts`, `tsconfig*` | A `typescript` or `@types/*` version change | — |
 | `review-javascript` | `*.js`, `*.jsx`, `*.mjs`, `*.cjs`, `*.ts`, `*.tsx`, `*.mts`, `*.cts`; `.nvmrc`, `.node-version` | `package.json` `type`, `engines`, `exports`, `imports`, or `browserslist` | Only types, styles, or markup without logic changed |
 | `review-react` | `*.jsx`, `*.tsx`, `use*.ts`, `use*.js`; context, provider, and store files; client, server, and route entry points | Imports from `react` or `react-dom`; hooks; `'use client'`, `'use server'`; React, React Compiler, or React lint versions and config | — |
@@ -73,7 +74,7 @@ When a signal is unclear, run the reviewer. An unneeded review costs less than a
 6. **Report.** Follow "User report". After the table, list:
    - the reviewers skipped, and any that failed, with the reason,
    - the findings dropped in the check, one line each with the reason,
-   - changed files that no reviewer covered, if any (e.g. a `Dockerfile`).
+   - changed files that no reviewer covered, if any (e.g. a `Makefile`).
 7. **Stop.**
    - Run directly by the user: print the report, then wait for the user to say which findings to fix, with any adjusted fixes. Do not fix anything until the user replies.
    - Run by another skill: return the report and stop; the caller handles the next step.
