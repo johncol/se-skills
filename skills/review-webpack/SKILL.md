@@ -1,79 +1,87 @@
 ---
 name: review-webpack
-description: 'Review code changes for webpack build config: mode and target split across client and server builds, DefinePlugin and env leaks, output hashing and long-term caching, code splitting and chunk naming, tree shaking and sideEffects, source maps, resolve and aliases, loaders and plugins, dev server and HMR guards, and version-gated options. Use when asked to review webpack in changes, or when dispatched by review-orchestrator.'
+description: 'Review code changes for webpack: mode and target split across client and server builds, DefinePlugin and env leaks, dev server exposure, output hashing and long-term caching, code splitting and chunk naming, tree shaking and sideEffects, source maps, resolve and aliases, loaders and plugins, native CSS, Module Federation, and version-gated options. Use when asked to review webpack in changes, or when dispatched by review-orchestrator.'
 argument-hint: 'Optional: commits, range, or files to focus on. Default: all changes not yet on the default branch, including uncommitted work.'
 ---
 
-# Review: Webpack
+# Review: webpack
 
-Judge whether build config produces correct, safe, and lean bundles: each build target gets the right mode, target, and modules; no secrets or server code reach the client; output names allow long-term caching; and code splitting, tree shaking, and source maps work as intended.
+Judge whether build config produces correct, safe, and lean bundles. Good config gives each target the right mode and modules, keeps secrets and server code out of the client, names files for long-term caching, and ships only the code a page needs.
 
 ## Procedure
 
-1. Resolve the scope: follow [../review-orchestrator/references/review-skill.md](../review-orchestrator/references/review-skill.md) ("Resolve changes" section). Review only webpack config (`webpack.config.*`, `webpack/**`, custom resolver and override plugins), Babel, SWC, or TypeScript loader config, `package.json` fields that change bundling (`sideEffects`, `exports`, `module`, `browser`, `browserslist`, build scripts), and app code that uses bundler features (`import()` with magic comments, `require.context`, `module.hot`, `__webpack_*` globals, `process.env.*` replaced at build time).
-2. Check what the repo supports before suggesting anything:
-   - Webpack version: the installed `webpack` (often brought in by a framework; check `node_modules/webpack/package.json` or the lockfile) and the loader and plugin versions. Never suggest options the version does not support: `cache: { type: 'filesystem' }` and asset modules need 5.0+, `output.clean` 5.20+, `experiments.lazyCompilation` 5.49+, `experiments.css` is experimental (unverified before about 5.87), and `experiments.outputModule` gave way to `output.module` in recent 5.x releases (check the changelog before suggesting either).
-   - Config: how the repo builds the config. A framework base config that is extended or overridden, multiple named configs (client, server, SSR), env-driven branches, and the plugins already in use (for example `@loadable/webpack-plugin`, `MiniCssExtractPlugin`, `CssMinimizerPlugin`, React Refresh). Follow the existing extension pattern; do not suggest replacing the framework config.
-   - Lint: whether ESLint, a bundle-size check, or a build step in CI covers the config. Do not duplicate them.
-3. Review the changes against the checklist, following [../review-orchestrator/references/review-skill.md](../review-orchestrator/references/review-skill.md) ("Stay in your domain" section).
-4. Report:
-   - Dispatched by `review-orchestrator`: follow the "Findings format" section of [../review-orchestrator/references/review-skill.md](../review-orchestrator/references/review-skill.md).
-   - Run directly by the user: follow the "User report" section of [../review-orchestrator/references/review-skill.md](../review-orchestrator/references/review-skill.md), with `webpack` as the domain.
+Follow the [review contract](../review-orchestrator/references/review-skill.md). The quoted section names below are in that file.
+
+1. **Resolve the scope** ("Resolve changes"). Look at webpack config and custom plugins, Babel, SWC, or TypeScript loader config, `package.json` fields that change bundling (`sideEffects`, `exports`, `module`, `browser`, `browserslist`, build scripts), and app code that uses bundler features (`import()`, `require.context`, `module.hot`, `__webpack_*`, build-time `process.env.*`).
+2. **Check what the repo uses** before suggesting anything:
+   - Versions: the installed `webpack` (often brought in by a framework, so check the lockfile), loaders, and plugins. Gates: filesystem `cache` and asset modules 5.0; `experiments.lazyCompilation` 5.17; `output.clean` 5.20; `output.trustedTypes` 5.37.
+     - Native CSS (`experiments.css`) is stable and on by default from 5.109, unless a rule already matches `.css`. The docs now call `css-loader`, `style-loader`, and `mini-css-extract-plugin` deprecated; existing setups still work.
+     - `experiments.outputModule` was removed in 5.111; use `output.module`.
+     - Security: 5.94.0 fixes a cross-site scripting bug with `publicPath: 'auto'`, and 5.104.1 fixes `buildHttp` allow-list bypasses. `webpack-dev-server` has had several source-theft bugs; use 5.2.7+ or 6.1.0+, and check the advisories.
+   - Config: how the config is built (a framework base that is extended, several named configs, environment branches) and the plugins in use. Follow the existing extension pattern; do not suggest replacing the framework config.
+   - Lint: any bundle-size check or build step in CI.
+3. **Review** the changes against the checklist ("Review rules").
+4. **Report** in the "Findings format" when dispatched by `review-orchestrator`, or as the "User report" when run directly by the user.
 
 ## Severity guide
 
-- **P1:** breaks the build, leaks data, or ships the wrong code. E.g. `DefinePlugin` or `EnvironmentPlugin` that injects all of `process.env`, a secret, or a server-only value into a client build; `eval` or full inline source maps in production, or public `.map` files that expose source the repo keeps private; `mode` hard-coded to `development` in a production path; server-only modules (`fs`, DB clients, secrets) reachable from the client entry, or browser-only code in the server build; production client output without `[contenthash]` (stale caches after deploy); `sideEffects: false` on a package whose modules import CSS or patch globals; a loader `include` or `exclude` that skips app code or processes `node_modules` that must not be transformed; an option the installed version does not support; a change applied to one named config that the other configs also need.
-- **P2:** works, but slower, bigger, or fragile. E.g. no persistent `cache` or a cache without `buildDependencies.config`; `splitChunks` changes that put a large vendor into the initial chunk, or a `cacheGroups` name that merges unrelated code; a static import of a heavy, rarely used module where `import()` fits; `import()` without a chunk name where the repo names chunks; a whole library imported where a subpath or ESM build tree-shakes; duplicate copies of a dependency without `resolve.alias` or dedupe; `devtool` that is slow in development without need; `module.hot` code without an `if (module.hot)` guard; a plugin added to all configs that only one needs.
-- **P3:** polish. E.g. an unused alias, loader, or plugin; a config branch that repeats another with one value changed; a magic chunk name that does not match the route or feature; a missing comment on a non-obvious override of the framework base config.
+- **P1:** breaks the build, leaks data, or ships the wrong code. E.g. a secret or all of `process.env` injected into a client build; public source maps for private code; `mode: 'development'` on a production path; server-only modules reachable from the client entry; production files without `[contenthash]`; `sideEffects: false` on a package that imports CSS or polyfills; an option the installed version rejects; a fix applied to one named config that the others also need.
+- **P2:** works, but slower, bigger, or fragile. E.g. a cache that does not track its config files; a `cacheGroups` rule that puts a large vendor in the initial chunk; a static import of a heavy, rarely used module; a whole library imported where a subpath works; duplicate copies of a package; `module.hot` code without a guard; a plugin added to configs that do not need it.
+- **P3:** polish. E.g. an unused alias, loader, or plugin; a chunk name that does not match its feature; no comment on a non-obvious override of the framework config.
 
 ## Checklist
 
 **Targets, modes, and environment**
-- Each named config has the right `mode`, `target`, and `entry`, and environment branches read one clear flag (for example `NODE_ENV` or a framework mode), not several overlapping ones.
-- `DefinePlugin` and `EnvironmentPlugin` replace only named, public values on client builds. Secrets and server config stay on the server.
-- Server-only and browser-only modules are kept apart with `resolve.alias` to `false`, `externals`, `fallback`, or separate entries, not by hoping tree shaking drops them.
-- Changes to one named config are checked against the others (client, server, SSR, worker).
+- Each named config has the right `mode`, `target`, and `entry`, and environment branches read one clear flag.
+- A change to one named config is checked against the others (client, server, SSR, worker).
+- `DefinePlugin` and `EnvironmentPlugin` replace only named, public values in client builds, and `DefinePlugin` strings go through `JSON.stringify`.
+- Server-only and browser-only modules are kept apart with `resolve.alias` to `false`, `fallback`, `externals`, or separate entries, not by hoping tree shaking drops them.
+- The `browserslist` or loader targets match the browsers the product supports, and are not widened or narrowed by accident.
 
-**Output and long-term caching**
-- Client JS and CSS file names use `[contenthash]` in production, with stable module and chunk IDs (`moduleIds: 'deterministic'`, the webpack 5 default).
-- The runtime chunk and manifest setup keep vendor hashes stable when app code changes.
-- `publicPath` matches how assets are served (CDN or bundle path), and asset modules (`asset/resource`, `asset/inline`) replace old `file-loader` and `url-loader` rules.
-- Persistent `cache: { type: 'filesystem' }` lists config files in `buildDependencies` so cache is invalidated when config changes.
+**Security**
+- The dev server does not use `allowedHosts: 'all'` or open CORS headers, and listens on `0.0.0.0` only on purpose.
+- Production source maps are `hidden-source-map` or are not served, unless the repo publishes its source.
+- `publicPath: 'auto'` is used only on 5.94+; an explicit path is safer.
+- `experiments.buildHttp` is off, or has a strict `allowedUris`, `frozen`, and a committed lockfile.
+- Scripts from another origin set `output.crossOriginLoading`. Under a Trusted Types policy, `output.trustedTypes` is set.
+- New loaders and plugins are maintained and come from a known source, because they run with full access during the build.
+
+**Output, source maps, and caching**
+- Client JS and CSS names use `[contenthash]` in production, with deterministic module and chunk ids and `realContentHash` on (the production defaults).
+- The runtime chunk and manifest keep vendor hashes stable when app code changes.
+- `publicPath` matches where assets are served. Asset modules replace `file-loader`, `url-loader`, and `raw-loader`.
+- Filesystem `cache` lists config files in `buildDependencies`, and its name or version changes with the environment values that affect output.
+- Production never uses `eval*` or inline maps. Maps are uploaded to error tracking when the repo does that. Development uses a fast `eval-*` variant.
 
 **Code splitting and size**
-- Routes and heavy, rarely used features load with `import()` (or the repo's loadable wrapper), with chunk names that follow the repo's pattern.
-- `splitChunks` and `cacheGroups` keep the initial chunk small and avoid one giant vendor chunk that changes often.
-- `optimization.sideEffects` and package `sideEffects` fields are correct, so CSS and polyfill imports survive and unused modules are dropped.
-- Imports use ESM builds or subpaths of large libraries. Duplicate packages are deduped with `resolve.alias` when versions are compatible.
-
-**Source maps**
-- Production uses `source-map` or `hidden-source-map` (uploaded to error tracking) per repo policy, never `eval*` variants. Development uses a fast `eval-*` variant.
+- Routes and heavy, rarely used features load with `import()` or the repo's loadable wrapper, with chunk names that follow the repo's pattern.
+- `splitChunks` keeps the initial chunk small, avoids one giant vendor chunk, and does not merge unrelated code under one `name`.
+- `sideEffects` fields are correct, so CSS and polyfill imports survive and unused modules are dropped.
+- Imports use ESM builds or subpaths of large libraries, and barrel files do not pull in whole folders. Babel or TypeScript does not turn ESM into CommonJS before webpack sees it.
+- Duplicate packages are deduped when their versions are compatible.
+- `performance` budgets are on and match the repo's policy; they are not raised to hide growth.
 
 **Resolve, loaders, and plugins**
-- `resolve.extensions`, `alias`, `modules`, and `mainFields` are minimal and match the TypeScript paths config.
-- Loader rules target the right files with `test`, `include`, and `exclude`. Transpiling `node_modules` is limited to the packages that need it.
-- CSS loaders use `MiniCssExtractPlugin.loader` in production builds and `style-loader` only in development, consistent with the existing rules.
-- Each plugin is registered only in the configs that need it, with options the installed version supports.
+- `resolve.extensions`, `alias`, and `mainFields` are minimal and match the TypeScript `paths`.
+- Loader rules target the right files with `test`, `include`, and `exclude`. Only the `node_modules` packages that need it are transpiled.
+- One CSS pipeline per file type: either the existing loader rules, with extraction in production, or native CSS on 5.109+, not both.
+- Each plugin is registered only where it is needed, with options its installed version supports.
+- Module Federation `shared` entries set `singleton`, `requiredVersion`, and `eager` on purpose. Remotes load from trusted origins and have a fallback when they fail.
 
 **Dev server and HMR**
-- HMR and React Refresh are enabled only in development, and `module.hot` code is guarded.
-- Dev-only plugins (bundle analyzer, speed measure, notifier) are off by default or behind an explicit flag.
+- HMR, React Refresh, and `lazyCompilation` run only in development, and `module.hot` code is guarded.
+- Dev-only plugins (bundle analyzer, speed measure) are off by default or behind a flag.
 
 ## Out of scope
 
-- CSS property choices, and vanilla-extract plugin wiring and its `.vanilla.css` rule → `review-css` and `review-vanilla-extract`.
-- React code-splitting boundaries inside components (where `lazy` and `Suspense` go) → `review-react`. Chunk naming and split config stay here.
-- Names of config helpers and duplicated helper logic → `review-clean-code`.
-- Types in TypeScript config files → `review-typescript`.
-- JavaScript language semantics in app code, and feature use judged against `browserslist` and Babel targets → `review-javascript`. Authoring those targets stays here.
-- CI steps that run the build → `review-github-actions`.
-- Anything a configured linter or formatter (ESLint, Prettier) already enforces.
+- App code that does not affect how the bundle is built or split.
 
 ## Authoritative sources
 
 Use only when unsure whether a rule applies:
 
-- Configuration reference (cache, output, optimization, devtool, resolve): https://webpack.js.org/configuration/
+- Configuration reference: https://webpack.js.org/configuration/
 - Caching guide: https://webpack.js.org/guides/caching/
-- SplitChunksPlugin: https://webpack.js.org/plugins/split-chunks-plugin/
-- Releases and changelog (version gates): https://github.com/webpack/webpack/releases
+- Native CSS guide: https://webpack.js.org/guides/native-css/
+- Releases (version gates): https://github.com/webpack/webpack/releases
+- Dev server security advisories: https://github.com/webpack/webpack-dev-server/security/advisories

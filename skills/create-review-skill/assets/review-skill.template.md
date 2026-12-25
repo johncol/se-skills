@@ -6,27 +6,25 @@ argument-hint: 'Optional: commits, range, or files to focus on. Default: all cha
 
 # Review: {{Domain title}}
 
-{{One or two sentences: what this reviewer judges and what good looks like in this domain.}}
+Judge whether {{what this reviewer judges}}. Good {{domain}} code {{what good looks like, in one sentence}}.
 
 ## Procedure
 
-1. Resolve the scope: follow [../review-orchestrator/references/review-skill.md](../review-orchestrator/references/review-skill.md) ("Resolve changes" section). Review only {{file types or areas this domain covers}}.
-<!-- technology domains only: keep this step; delete it for practice domains and renumber -->
-2. Check what the repo supports before suggesting anything:
-   - {{Technology}} version: the `{{package}}` version in the nearest `package.json` or lockfile. Never suggest features the version does not support (e.g. {{feature}} needs {{version}}+).
-   - Config: {{config files and the options that change what is valid or recommended}}.
-   - Lint: which {{lint plugin}} rules are already enforced. Do not duplicate them.
-<!-- end technology-only step -->
-3. Review the changes against the checklist, following [../review-orchestrator/references/review-skill.md](../review-orchestrator/references/review-skill.md) ("Stay in your domain" section).
-4. Report:
-   - Dispatched by `review-orchestrator`: follow the "Findings format" section of [../review-orchestrator/references/review-skill.md](../review-orchestrator/references/review-skill.md).
-   - Run directly by the user: follow the "User report" section of [../review-orchestrator/references/review-skill.md](../review-orchestrator/references/review-skill.md), with `{{domain}}` as the domain.
+Follow the [review contract](../review-orchestrator/references/review-skill.md). The quoted section names below are in that file.
+
+1. **Resolve the scope** ("Resolve changes"). Look at {{file types or areas this domain covers}}.
+2. **Check what the repo uses** before suggesting anything:
+   - Versions: {{packages to check, and the version gates of features the checklist recommends}}.
+   - Config: {{config files, options, and existing helpers that change what is valid or recommended}}.
+   - Lint: {{lint plugins or checks that may already cover the checklist}}.
+3. **Review** the changes against the checklist ("Review rules").
+4. **Report** in the "Findings format" when dispatched by `review-orchestrator`, or as the "User report" when run directly by the user.
 
 ## Severity guide
 
-- **P1:** {{what must be fixed in this domain}}
-- **P2:** {{what should be fixed}}
-- **P3:** {{polish}}
+- **P1:** {{what must be fixed in this domain}}. E.g. {{4 to 8 examples, separated by semicolons}}.
+- **P2:** {{what should be fixed}}. E.g. {{4 to 8 examples}}.
+- **P3:** {{polish}}. E.g. {{2 to 5 examples}}.
 
 ## Checklist
 
@@ -38,8 +36,7 @@ argument-hint: 'Optional: commits, range, or files to focus on. Default: all cha
 
 ## Out of scope
 
-- {{Neighbor topic}} → `review-{{neighbor}}`.
-- Anything a configured linter or formatter already enforces.
+- {{An area that is clearly not this domain, or that cannot be judged from code}}.
 
 ## Authoritative sources
 

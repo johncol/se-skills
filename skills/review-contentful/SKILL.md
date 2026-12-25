@@ -1,79 +1,83 @@
 ---
 name: review-contentful
-description: 'Review code changes for Contentful: delivery, preview, and management tokens and hosts, query efficiency (content_type, select, include, limit, pagination), unresolved links and null safety, locales, generated types and content model changes, migrations, rich text rendering, Images API params, live preview, caching and webhooks, and custom Contentful apps (app-sdk). Use when asked to review Contentful in changes, or when dispatched by review-orchestrator.'
+description: 'Review code changes for Contentful: delivery, preview, and management tokens and hosts, query efficiency (content_type, select, include, limit, pagination), rate limits, unresolved links and null safety, locales, generated types and content model changes, migrations, rich text rendering, Images API params, live preview, caching and webhooks, and custom Contentful apps (app-sdk). Use when asked to review Contentful in changes, or when dispatched by review-orchestrator.'
 argument-hint: 'Optional: commits, range, or files to focus on. Default: all changes not yet on the default branch, including uncommitted work.'
 ---
 
 # Review: Contentful
 
-Judge whether code reads and changes Contentful content safely and efficiently: the right token and host for each environment, lean queries, rendering that survives missing or unpublished links, content model changes made through code, and custom apps that use the App SDK correctly.
+Judge whether code reads and changes Contentful content safely and efficiently. Good code uses the right token and host for each environment, keeps queries lean, survives missing or unpublished links, and changes the content model through migrations.
 
 ## Procedure
 
-1. Resolve the scope: follow [../review-orchestrator/references/review-skill.md](../review-orchestrator/references/review-skill.md) ("Resolve changes" section). Review only Contentful code: clients and content stores, queries (`getEntries`, `getEntry`, `getAssets`, sync, GraphQL), CMS components and their content-type registry, generated content types, migrations and content scripts, rich text renderers, image URL builders (`ctfassets.net`), live preview wiring, webhooks and cache purges, Contentful app code (`@contentful/app-sdk`, `react-apps-toolkit`, app config JSON), and env or config files that hold Contentful space, environment, or token settings.
-2. Check what the repo supports before suggesting anything:
-   - Library versions per package (they can differ across apps in a monorepo): `contentful` (chain modifiers `withoutUnresolvableLinks`, `withAllLocales`, `withoutLinkResolution` and typed `EntrySkeletonType` need 10+), `contentful-management`, `contentful-migration`, `@contentful/rich-text-react-renderer` and `rich-text-types`, `@contentful/live-preview` (the GraphQL `query` option for `useContentfulLiveUpdates` needs 3.0+), `@contentful/app-sdk`, and the type generator. Never suggest APIs the installed version does not support.
-   - Config: how the repo creates clients (a shared content store or client factory), which env variables select space, environment, host, and token, how CMS components are mapped to content types (for example a content-type to component registry), where generated types live and how they are regenerated, and where migrations live. Follow these patterns; do not suggest a new client or a parallel registry.
-   - Lint: whether type generation, tests, or CI checks cover content types. Do not duplicate them.
-3. Review the changes against the checklist, following [../review-orchestrator/references/review-skill.md](../review-orchestrator/references/review-skill.md) ("Stay in your domain" section).
-4. Report:
-   - Dispatched by `review-orchestrator`: follow the "Findings format" section of [../review-orchestrator/references/review-skill.md](../review-orchestrator/references/review-skill.md).
-   - Run directly by the user: follow the "User report" section of [../review-orchestrator/references/review-skill.md](../review-orchestrator/references/review-skill.md), with `contentful` as the domain.
+Follow the [review contract](../review-orchestrator/references/review-skill.md). The quoted section names below are in that file.
+
+1. **Resolve the scope** ("Resolve changes"). Look at Contentful clients, queries (REST, GraphQL, sync), CMS components and their content-type registry, generated types, migrations and content scripts, rich text renderers, image URL builders, live preview, webhooks and cache purges, Contentful apps, and config that holds space, environment, or token settings.
+2. **Check what the repo uses** before suggesting anything:
+   - Versions: `contentful`, `contentful-management`, `contentful-migration`, the rich text packages, `@contentful/live-preview`, `@contentful/app-sdk`, and the type generator. They can differ across apps in a monorepo. Gates: `contentful` 10 for the chain modifiers (`withoutUnresolvableLinks`, `withAllLocales`, `withoutLinkResolution`) and `EntrySkeletonType`; before 10, use `resolveLinks` and `removeUnresolved`. `@contentful/live-preview` 4 encodes `contentful` responses by itself and drops `encodeCPAResponse`. Check the changelog for anything else.
+   - Config: how the repo creates clients, which variables select space, environment, host, and token, how components map to content types, how generated types are rebuilt, and where migrations live. Follow these patterns; do not suggest a second client or registry.
+   - Lint: tests or CI checks that already cover content types or generated files.
+3. **Review** the changes against the checklist ("Review rules").
+4. **Report** in the "Findings format" when dispatched by `review-orchestrator`, or as the "User report" when run directly by the user.
 
 ## Severity guide
 
-- **P1:** leaks, outages, or broken pages from content. E.g. a Content Preview or Content Management token in client code, a client bundle, or a public env variable; a secret (API key, token) stored in Contentful app parameters that app locations can read in the browser; the preview host or a non-master environment wired into production; a link or asset field read without a null check, so an unpublished or deleted entry crashes the page; a query loop that calls `getEntry` per item (N+1) or fetches without `content_type` and `limit` on a hot path; a content model change made by hand or at runtime instead of a migration, or a migration that deletes or changes a field type without moving existing data; generated types edited by hand; a webhook handler that does not verify the signature or secret; a new content type rendered without a registry entry, so it silently renders nothing; a rich text `dangerouslySetInnerHTML` of unescaped content.
-- **P2:** works, but slow, fragile, or hard to edit. E.g. `include` deeper than needed or missing so the page makes follow-up requests; no `select` on large entries where only a few fields are used; pagination that ignores `total` or uses a fixed `limit` that content will outgrow; locale passed inconsistently, or `withAllLocales` where one locale is needed; image URLs without `w`, `fm`, or `q` params; a rich text renderer without handlers for embedded entries, assets, or hyperlinks that the model allows; live preview wired without the inspector attributes or update hooks the repo uses; caching that never invalidates on publish; an app field editor that does not call `sdk.window.startAutoResizer()` or writes with `sdk.field.setValue` on every keystroke without need.
-- **P3:** polish. E.g. a field ID used as an inline string where the generated type exposes it, a content-type ID repeated instead of a constant, a migration without a clear description, an app `README` or config that does not match the code, mock fixtures that do not match the generated type.
+- **P1:** leaks, outages, or broken pages. E.g. a preview or management token in client code; production pointed at the preview host or a sandbox environment; a link read without a null check, so an unpublished entry crashes the page; one `getEntry` call per item on a hot path; a migration that deletes or changes a field and loses data; a webhook handler that does not verify the request; a new content type with no component, so it silently renders nothing.
+- **P2:** works, but slow, fragile, or hard to edit. E.g. `include` deeper than needed; no `select` on large entries; a fixed `limit` that content will outgrow; a locale passed inconsistently; image URLs with no size or format; a rich text renderer that misses a node type the model allows; a cache that never updates on publish; no handling of rate limit errors.
+- **P3:** polish. E.g. a content-type id repeated instead of a constant; a migration with no description; mock data that does not match the generated type.
 
 ## Checklist
 
 **Tokens, hosts, and environments**
-- Delivery tokens are the only tokens in client code. Preview tokens stay on the server or behind preview-only routes. Management tokens never leave server scripts and CI.
-- Space, environment, host (`cdn` vs `preview`), and tokens come from the repo's config, and production cannot point at preview or a sandbox environment.
-- Contentful app parameters and installation config hold no secrets. Secrets live in `Secret` parameters read only by App Functions or a backend.
-
-**Queries and efficiency**
-- Queries go through the repo's shared client or store and set `content_type`, `limit`, and `select` where they fit. Related entries come from `include` or one `sys.id[in]` query, not per-item `getEntry` calls.
-- Pagination reads `total` and loops, or uses the sync API for full exports (sitemaps, search indexes).
-- GraphQL queries stay within complexity limits and request only used fields.
-- Requests on hot paths are cached, and caches are purged on publish or have a short, deliberate TTL.
+- Only delivery tokens appear in client code. Preview tokens stay on the server or behind preview-only routes. Management tokens never leave server scripts and CI.
+- Space, environment, host, and token come from the repo's config. Production cannot point at preview or a sandbox.
+- App parameters hold no secrets, unless they are installation parameters of type `Secret`, read only by App Functions or a backend.
+- Preview routes check a secret before they turn on draft content, and preview responses are not cached or indexed.
 
 **Links, null safety, and locales**
-- Every link, asset, and optional field is treated as possibly missing (unpublished, deleted, or unresolved) before it is read.
-- The locale passed to queries matches the page locale, with fallback behaviour that matches the space's locale settings.
-- Typed client modifiers or generated types reflect whether links are resolved.
+- Every link, asset, and optional field is treated as possibly missing (unpublished, deleted, archived, or beyond the `include` depth) before it is read. Required fields can be empty in preview.
+- One broken entry does not take down the whole page.
+- Client modifiers and generated types reflect whether links are resolved. Circular links do not cause endless loops or serialization errors.
+- The locale in queries matches the page locale, and fallback behaviour matches the space's settings.
+
+**Queries and efficiency**
+- Queries go through the repo's shared client and set `content_type`, `limit`, and `select` where they fit.
+- Related entries come from `include` (default 1, maximum 10) or one `sys.id[in]` query, not one call per item.
+- Lists have an explicit `order`, so pages do not overlap. Pagination handles more than one page (the default limit is 100, the maximum 1,000). Full exports use cursor pagination or the sync API.
+- GraphQL queries set `limit` on nested collections, and stay under 11,000 complexity points and the 8 KB query size.
+- Responses stay under 7 MB. Lower the `include` depth or `limit`, or use `select`.
+- Clients back off and retry on 429 errors.
+- Hot paths are cached, and caches are purged on publish or have a short TTL chosen on purpose.
 
 **Content model, types, and migrations**
-- Content model changes ship as migration scripts in the repo's migrations folder, are reversible or move existing data, and match the generated types.
-- Generated types are regenerated with the repo's command, not edited by hand. New content types are added to the component registry.
-- Field validations in the model match what the code assumes (required fields, allowed link types, enum values).
+- Model changes ship as migration scripts, not by hand or at runtime, and are tested in a sandbox environment first.
+- Migrations keep existing data: add the new field, move the data, then remove the old one. Code that is live during the change works with both.
+- Generated types are rebuilt with the repo's command, not edited by hand. New content types are added to the component registry.
+- Validations in the model match what the code assumes (required fields, allowed link types, enum values), and code has a safe default for unknown values.
+- New fields have help text that editors can understand.
 
 **Rendering: rich text and images**
-- Rich text uses `documentToReactComponents` (or the repo's wrapper) with `renderNode` and `renderMark` handlers for every node type the model allows, including embedded entries, assets, and hyperlinks.
-- Images use Images API params (`w`, `h`, `fit`, `fm=webp` or `avif`, `q`) and the asset's own `width`, `height`, and `description`.
+- Rich text uses `documentToReactComponents` or the repo's wrapper, with a handler for every node type the model allows, including embedded entries, assets, and hyperlinks.
+- Content is not rendered as raw HTML without sanitizing. URLs entered by editors are checked for unsafe schemes.
+- Images use Images API params (`w`, `h`, `fit`, `fm`, `q`), the asset's own `width` and `height`, and its `description` or a field for alt text.
 
 **Live preview, webhooks, and apps**
-- Live preview is enabled only in preview mode, with the repo's provider and inspector attributes, and the update hook receives the original entry.
-- Webhook handlers verify the secret or signature, are idempotent, and respond fast.
-- Custom apps use `@contentful/app-sdk` and `react-apps-toolkit` hooks for the right location (field, config screen, sidebar), save config through `onConfigure`, and keep the app definition config (`contentful-config.json` or similar) in sync with the code.
+- Live preview runs only in preview mode, with the repo's provider and inspector attributes. The update hook receives the original, unchanged entry.
+- Webhook handlers verify the signature against the raw body, reject old timestamps, are safe to run twice, and respond fast.
+- Management scripts respect rate limits, handle version conflicts, and can be run again safely.
+- Custom apps use `@contentful/app-sdk` for the right location (field, config screen, sidebar), save settings through `onConfigure`, call `startAutoResizer()` in field editors, and do not call `setValue` on every keystroke without need.
+- The app definition config matches the code.
 
 ## Out of scope
 
-- Markup and elements in rendered rich text → `review-html`. Which renderer handlers exist stays here.
-- React structure of CMS components and where queries run (effect, loader, or server) → `review-react`.
-- SEO meaning of content (titles, canonical, structured data, sitemap rules) → `review-seo`. Sitemap queries that fetch from Contentful stay here.
-- Types beyond the generated content types → `review-typescript`.
-- Promise, error, and built-in usage around client calls → `review-javascript`.
-- Names and duplicated helper logic → `review-clean-code`.
-- CI workflow mechanics that run migrations or cache purges → `review-github-actions`.
-- Anything a configured linter or formatter (ESLint, Prettier) already enforces.
+- The content itself, and editorial choices.
 
 ## Authoritative sources
 
 Use only when unsure whether a rule applies:
 
 - contentful.js (client, chain modifiers, link resolution): https://github.com/contentful/contentful.js/blob/master/ADVANCED.md
-- Content Delivery API reference (query params, limits, include): https://www.contentful.com/developers/docs/references/content-delivery-api/
-- Rich text React renderer: https://github.com/contentful/rich-text/tree/master/packages/rich-text-react-renderer
+- Content Delivery API reference: https://www.contentful.com/developers/docs/references/content-delivery-api/
+- Technical limits (rate, size, complexity): https://www.contentful.com/developers/docs/platform/technical-limits/
+- Webhook request verification: https://www.contentful.com/developers/docs/extensibility/webhooks/request-verification/
 - App SDK reference: https://www.contentful.com/developers/docs/extensibility/app-framework/sdk/
