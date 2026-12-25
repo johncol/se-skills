@@ -1,12 +1,12 @@
 ---
 name: draft-message
 description: "Draft a message in the user's writing style: an email, Zoom/Slack message, PR comment, or similar. Use when asked to draft, write, or reply with a message. Expects a hint of the message type and the audience."
-argument-hint: 'Message type (email, zoom, PR comment...), audience (non-technical, mid-technical, fully technical), and what to say.'
+argument-hint: 'Message type (email, Zoom, PR comment...), audience (non-technical, mid-technical, fully technical), and what to say'
 ---
 
-# Draft
+# Draft a message
 
-Draft a message for the user to send. Apply `/writing-style` for tone and mechanics.
+Write a message for the user to send. Follow the `/writing-style` skill for tone and mechanics; this skill adds what is specific to messages.
 
 ## Inputs
 
@@ -19,10 +19,9 @@ Draft a message for the user to send. Apply `/writing-style` for tone and mechan
 
 ## Goal
 
-The reader understands the message in one pass and knows what, if anything, to do. Include just enough information, no more.
+The reader understands the message in one pass and knows what, if anything, to do.
 
-- Lead with the point or the ask.
-- If asking a question, make it unmistakable: one clear question, stated explicitly, with the options or the deadline if relevant. A reader should have no doubt about what is being asked.
+- If asking a question, make it unmistakable: one explicit question, with the options or the deadline if relevant.
 - One topic per message. Split unrelated asks.
 - Name the owner and the date when an action is expected.
 
@@ -34,13 +33,13 @@ The reader understands the message in one pass and knows what, if anything, to d
 
 ## Ask before drafting
 
-Ask the user (with `ask_user`) only when a missing detail would leave the message ambiguous, for example:
+Ask with the `ask_user` tool only when a missing detail would leave the message ambiguous, for example:
 
-- Who exactly is the audience, or what do they already know.
-- What the ask is, the decision needed, or the deadline.
-- Which of several options the user prefers.
+- who the audience is, or what they already know,
+- the ask, the decision needed, or the deadline,
+- which of several options the user prefers.
 
-Skip questions when the answer is clear from the prompt or context. Batch questions into one form.
+Put all the questions in one form.
 
 ## Output
 

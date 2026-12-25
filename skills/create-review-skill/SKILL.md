@@ -41,6 +41,6 @@ Handle the domains one at a time. Finish every step for one domain, including it
    - Do not commit until the user approves.
 7. **Commit.** In `<skills-repo>`, stage only the new skill folder and `review-orchestrator/SKILL.md`. Commit locally with the message `Add review-<domain> skill` and a short body that names the registry signals. Do not push.
 
-## Final report
+## Report
 
 Follow the `/writing-style` skill. For each domain: created or skipped (and why), the commit hash, and the test result in one line.

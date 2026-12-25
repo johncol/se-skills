@@ -1,18 +1,21 @@
 ---
 name: coding-conventions
-description: write code following clear and consistent conventions
-argument-hint: 'None required.'
+description: "The user's coding conventions: naming, braces, and which trade-offs to prefer. Use when writing, updating, or reviewing code in any language."
 ---
 
-when writing code:
-- prefer clear, full names; avoid non-standard abbreviations or acronyms, but keep widely-accepted ones such as id, url, http, api
-- always use brackets for blocks like if, while, for, switch, etc.., even if they are single-line
+# Coding conventions
 
-when structuring the overall approach of your solution
-- choose readability over brevity
-- choose clarity over cleverness
-- choose simplicity over complexity
-- choose explicitness over implicitness
-- choose consistency over variety
+Rules for all code written or reviewed for the user.
 
-before concluding any task, validate correctness using the `/definition-of-done` skill.
+## Code
+
+- Use clear, full names. Avoid non-standard abbreviations and acronyms; widely accepted ones such as `id`, `url`, `http`, and `api` are fine.
+- Always use curly braces for blocks (`if`, `while`, `for`, ...), even for a single line, in languages that have them.
+
+## Design
+
+- Readability over brevity.
+- Clarity over cleverness.
+- Simplicity over complexity.
+- Explicit over implicit.
+- Consistency over variety: follow the patterns the codebase already has, unless the user asks for something else.

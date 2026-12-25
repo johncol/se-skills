@@ -14,7 +14,7 @@ Follow the [review contract](../review-orchestrator/references/review-skill.md).
 
 1. **Resolve the scope** ("Resolve changes"). Look at source code and tests in any language, including scripts.
 2. **Check what the repo uses** before suggesting anything:
-   - Conventions: read the `coding-conventions` skill. It holds the user's conventions, so it wins where it conflicts with the checklist. Use only its rules for code; skip its steps for finishing a task, because you are read-only.
+   - Conventions: read the `coding-conventions` skill. It holds the user's conventions, so it wins where it conflicts with the checklist.
    - Config: existing helpers, constants, error types, and folder structure near the change. Suggest reusing them before writing new ones.
    - Lint: complexity, unused code, magic number, and naming rules already enforced.
 3. **Review** the changes against the checklist ("Review rules").

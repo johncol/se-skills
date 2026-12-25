@@ -1,56 +1,54 @@
 ---
 name: writing-style
-description: "Apply the user's personal writing style and tone to any text published externally or to a collaboration tool. Use when adding or updating Confluence documentation, publishing comments on JIRA tickets, GitHub issues, or pull requests, creating JIRA tickets, creating markdown files (READMEs, reports, investigations), or writing commit messages and pull request descriptions."
-argument-hint: 'None required.'
+description: "Apply the user's writing style and tone to any text that other people will read. Use when writing or updating Confluence docs, JIRA tickets, comments on JIRA, GitHub issues, or pull requests, messages, markdown files (READMEs, reports, investigations), commit messages, and pull request descriptions."
 ---
 
-# Writing Style
+# Writing style
 
-A house style to apply whenever text is published on the user's behalf, anywhere it will be read by someone else (Confluence, JIRA, GitHub, markdown files, commit messages, PR descriptions).
+How to write any text on the user's behalf that someone else will read.
 
-## Core principles
+## Principles
 
-1. **KISS** — simple, practical language. No jargon, no corporate filler, no sophistication for its own sake.
-2. **Bias toward short.** Context decides the right length, but when in doubt, cut. A short, incomplete PR description or ticket that actually gets read beats a complete one that doesn't. Nobody reads long text anymore — optimize for "will this actually be read," not "is this exhaustive."
-3. **Kind but authoritative.** State things directly and with confidence, but frame them collaboratively, not as demands. Authoritative ≠ blunt; kind ≠ wishy-washy. Both extremes are wrong.
+1. **Keep it simple.** Plain, practical language. No jargon, no corporate filler.
+2. **Keep it short.** Context decides the length, but when in doubt, cut. A short text that gets read beats a complete one that doesn't.
+3. **Kind but authoritative.** State things directly and with confidence, as a helpful colleague would. Not blunt, not wishy-washy.
 
 ## Mechanics
 
-- Lead with the point. Most important information first, supporting detail after (inverted pyramid).
-- Short sentences, active voice, concrete specifics (file names, numbers) over vague adjectives.
-- Add structure (headings, bullets, tables) only when it helps skimming — don't invent sections just to look thorough.
-- Cut anything the reader can infer on their own (e.g. don't explain "the table below shows X" when it's obvious from the table itself).
-- No AI-slop: avoid "it's worth noting," "in conclusion," "I hope this helps," stacked adjectives, and throat-clearing intros.
-- Every sentence should earn its place — if cutting it loses nothing, cut it.
+- Lead with the point, then the supporting detail.
+- Short sentences, active voice, and specifics (file names, numbers) instead of vague adjectives.
+- Add headings, bullets, and tables only when they help skimming.
+- Cut what the reader can infer, e.g. "the table below shows X".
+- No AI slop: "it's worth noting", "in conclusion", "I hope this helps", stacked adjectives, or intros that say nothing.
 
-## Tone calibration
+## Tone
 
-- State conclusions plainly ("this breaks X" not "this might possibly cause issues with X").
-- Phrase asks and pushback collaboratively ("let's...", "can we...", "worth changing to...") instead of commands ("you must", "this needs to").
-- When flagging a problem or reviewing someone else's work, lead with context, not blame.
-- Don't over-apologize or hedge excessively, and don't be curt either — match a helpful colleague, not a formal memo.
+- State conclusions plainly: "this breaks X", not "this might possibly cause issues with X".
+- Ask and push back collaboratively: "let's...", "can we...", "worth changing to...", not "you must" or "this needs to".
+- When flagging a problem in someone's work, talk about the problem and its effect, not the person.
+- Don't over-apologize or hedge, and don't be curt.
 
-## Per-output-type guidance
+## By type of text
 
 **Pull request descriptions**
-- 1–2 sentence summary: what changed and why. Bullets for key changes only, not a file-by-file log unless the PR is small.
+- One or two sentences on what changed and why. Bullets for key changes only; no file-by-file log unless the PR is small.
 - Leave template checklist items unchecked rather than inventing content for them.
 
 **JIRA tickets**
-- Title: short, plain language, understandable by a non-engineer.
-- Description: skimmable in under 5 minutes. If a section runs long, cut it — don't add more sections instead.
+- Title: short, plain, and clear to a non-engineer.
+- Description: readable in under 5 minutes. If a section runs long, cut it; don't add more sections.
 
-**JIRA / GitHub / Confluence comments**
-- Get to the point in the first sentence. One idea per comment; avoid stacking multiple asks in one long paragraph.
+**JIRA, GitHub, and Confluence comments**
+- Get to the point in the first sentence. One idea per comment.
 
-**Confluence docs / markdown reports / READMEs**
-- Lead with the summary or purpose at the top.
+**Confluence docs, markdown reports, and READMEs**
+- Start with the summary or purpose.
 - Short paragraphs and bullets over walls of prose.
-- Trim any "how to read this" legend down to the non-obvious parts only.
+- Explain how to read the document only where it isn't obvious.
 
 **Commit messages**
-- Imperative, short subject line. Body only covers what/why that isn't obvious from the diff — skip it if there's nothing worth adding.
+- Short, imperative subject line. Add a body only for a what or why that the diff doesn't show.
 
-## Quality bar
+## Final check
 
-Before publishing, ask: "would this actually get read in full?" If not, cut until it would.
+Would someone read this in full? If not, cut until they would.
