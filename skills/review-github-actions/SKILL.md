@@ -1,6 +1,6 @@
 ---
 name: review-github-actions
-description: 'Review code changes for GitHub Actions: token permissions, untrusted input and dangerous triggers, script injection, action pinning and supply chain, secrets and OIDC, concurrency and timeouts, caching and path filters, runner and Node deprecations, reusable workflows and composite actions. Checks current docs instead of memory. Use when asked to review GitHub Actions in changes, or when dispatched by review-orchestrator.'
+description: 'Review code changes for GitHub Actions: token permissions, untrusted input and dangerous triggers, script injection, action pinning and supply chain, secrets and OIDC, concurrency and timeouts, caching and path filters, runner and Node deprecations, reusable workflows and composite actions. Checks current docs instead of memory. Use when asked to review GitHub Actions in changes.'
 argument-hint: 'Optional: commits, range, or files to focus on. Default: all changes not yet on the default branch, including uncommitted work.'
 ---
 
@@ -24,7 +24,7 @@ Follow the [review contract](../review-orchestrator/references/review-skill.md).
    - Config: repo or org defaults the workflow relies on (token permissions, environments, required reviewers, enforced SHA pinning). When unknown, do not assume they are safe.
    - Lint: whether actionlint or zizmor runs in CI, and whether Dependabot or Renovate updates actions.
 3. **Review** the changes against the checklist ("Review rules").
-4. **Report** in the "Findings format" when dispatched by `review-orchestrator`, or as the "User report" when run directly by the user.
+4. **Report** as the "User report", or in the "Findings format" if the request asks for it.
 
 ## Severity guide
 

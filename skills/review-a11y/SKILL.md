@@ -1,6 +1,6 @@
 ---
 name: review-a11y
-description: 'Review code changes for web accessibility (WCAG 2.2 A and AA): semantics and accessible names, keyboard and focus, pointer input, dialogs and overlays, forms, dynamic content, media, motion, color, zoom, and page structure. Use when asked to review a11y in changes, or when dispatched by review-orchestrator.'
+description: 'Review code changes for web accessibility (WCAG 2.2 A and AA): semantics and accessible names, keyboard and focus, pointer input, dialogs and overlays, forms, dynamic content, media, motion, color, zoom, and page structure. Use when asked to review a11y in changes.'
 argument-hint: 'Optional: commits, range, or files to focus on. Default: all changes not yet on the default branch, including uncommitted work.'
 ---
 
@@ -17,7 +17,7 @@ Follow the [review contract](../review-orchestrator/references/review-skill.md).
    - Config: the design-system or headless UI components in the change, and the accessibility they already provide. Open the component before you flag something as missing. Also the repo's visually-hidden, focus, and live-region helpers.
    - Lint: which `eslint-plugin-jsx-a11y` rules are enforced, and whether axe or similar checks run in tests.
 3. **Review** the changes against the checklist ("Review rules").
-4. **Report** in the "Findings format" when dispatched by `review-orchestrator`, or as the "User report" when run directly by the user.
+4. **Report** as the "User report", or in the "Findings format" if the request asks for it.
 
 ## Severity guide
 

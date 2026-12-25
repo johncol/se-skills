@@ -1,6 +1,6 @@
 ---
 name: review-typescript
-description: 'Review code changes for TypeScript: type-safety escapes (any, as, non-null), unvalidated I/O data, discriminated unions, derived types, narrowing and exhaustiveness, generics, inference and satisfies, module syntax, and tsconfig options, including TypeScript 6 and 7 changes. Use when asked to review TypeScript or types in changes, or when dispatched by review-orchestrator.'
+description: 'Review code changes for TypeScript: type-safety escapes (any, as, non-null), unvalidated I/O data, discriminated unions, derived types, narrowing and exhaustiveness, generics, inference and satisfies, module syntax, and tsconfig options, including TypeScript 6 and 7 changes. Use when asked to review TypeScript or types in changes.'
 argument-hint: 'Optional: commits, range, or files to focus on. Default: all changes not yet on the default branch, including uncommitted work.'
 ---
 
@@ -20,7 +20,7 @@ Follow the [review contract](../review-orchestrator/references/review-skill.md).
    - Config: the effective values in the nearest `tsconfig*.json` and its `extends`: `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `verbatimModuleSyntax`, `isolatedModules`, `erasableSyntaxOnly`.
    - Lint: which `typescript-eslint` rules are enforced, and whether the type-aware ones run.
 3. **Review** the changes against the checklist ("Review rules").
-4. **Report** in the "Findings format" when dispatched by `review-orchestrator`, or as the "User report" when run directly by the user.
+4. **Report** as the "User report", or in the "Findings format" if the request asks for it.
 
 ## Severity guide
 

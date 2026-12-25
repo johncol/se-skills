@@ -10,7 +10,7 @@ Rules every `review-<domain>` skill follows. Use `review-typescript` and `review
 
 ## Frontmatter
 
-- `description`: `Review code changes for <domain summary>: <key topics>. Use when asked to review <domain> in changes, or when dispatched by review-orchestrator.` Quoted with single quotes.
+- `description`: `Review code changes for <domain summary>: <key topics>. Use when asked to review <domain> in changes.` Quoted with single quotes.
 - `argument-hint`: always the same sentence as the existing reviewers.
 - No other keys.
 

@@ -1,6 +1,6 @@
 ---
 name: review-css
-description: 'Review code changes for CSS: layout (grid, flex, gap, subgrid vs absolute positioning), sizing and units, cascade and specificity (@layer, :where, !important), custom properties and tokens, responsive design (container queries), animation and rendering performance, fonts, user preferences, native replacements for JS, Baseline browser support, and CSS Modules, Tailwind, vanilla-extract, and inline style specifics. Use when asked to review CSS in changes, or when dispatched by review-orchestrator.'
+description: 'Review code changes for CSS: layout (grid, flex, gap, subgrid vs absolute positioning), sizing and units, cascade and specificity (@layer, :where, !important), custom properties and tokens, responsive design (container queries), animation and rendering performance, fonts, user preferences, native replacements for JS, Baseline browser support, and CSS Modules, Tailwind, vanilla-extract, and inline style specifics. Use when asked to review CSS in changes.'
 argument-hint: 'Optional: commits, range, or files to focus on. Default: all changes not yet on the default branch, including uncommitted work.'
 ---
 
@@ -22,7 +22,7 @@ Follow the [review contract](../review-orchestrator/references/review-skill.md).
    - Config: `postcss.config.*` (`autoprefixer`, `postcss-preset-env`), the `sass` version, the CSS Modules options, the Tailwind major version, and the design token source.
    - Lint: which `stylelint` rules are enforced (e.g. `declaration-no-important`, `selector-max-id`, `max-nesting-depth`).
 3. **Review** the changes against the checklist ("Review rules").
-4. **Report** in the "Findings format" when dispatched by `review-orchestrator`, or as the "User report" when run directly by the user.
+4. **Report** as the "User report", or in the "Findings format" if the request asks for it.
 
 ## Severity guide
 

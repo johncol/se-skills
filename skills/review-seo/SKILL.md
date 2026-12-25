@@ -1,6 +1,6 @@
 ---
 name: review-seo
-description: 'Review code changes for technical SEO: canonical tags and URL hygiene, pagination and faceted URLs, hreflang and locale alternates, JSON-LD structured data, robots and snippet controls, head tags and Open Graph, status codes and redirects, sitemaps, crawlable links, server rendering and bot-specific rendering, and Core Web Vitals risks. Use when asked to review SEO in changes, or when dispatched by review-orchestrator.'
+description: 'Review code changes for technical SEO: canonical tags and URL hygiene, pagination and faceted URLs, hreflang and locale alternates, JSON-LD structured data, robots and snippet controls, head tags and Open Graph, status codes and redirects, sitemaps, crawlable links, server rendering and bot-specific rendering, and Core Web Vitals risks. Use when asked to review SEO in changes.'
 argument-hint: 'Optional: commits, range, or files to focus on. Default: all changes not yet on the default branch, including uncommitted work.'
 ---
 
@@ -17,7 +17,7 @@ Follow the [review contract](../review-orchestrator/references/review-skill.md).
    - Config: the existing SEO helpers and how they build URLs, locales, and structured data; which page types are meant to be indexed; whether pages render on the server; and whether bots get a separate render. Judge new code against these.
    - Lint: tests or CI checks that already cover metadata, structured data, or sitemaps.
 3. **Review** the changes against the checklist ("Review rules").
-4. **Report** in the "Findings format" when dispatched by `review-orchestrator`, or as the "User report" when run directly by the user.
+4. **Report** as the "User report", or in the "Findings format" if the request asks for it.
 
 ## Severity guide
 

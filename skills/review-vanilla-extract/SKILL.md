@@ -1,6 +1,6 @@
 ---
 name: review-vanilla-extract
-description: 'Review code changes for vanilla-extract: .css.ts build-time rules and static extraction, choosing style vs styleVariants vs recipe vs sprinkles, composition, selectors and globalStyle limits, theme contracts and vars, runtime values with @vanilla-extract/dynamic, layers, containers, fonts, keyframes, and bundler plugin wiring. Use when asked to review vanilla-extract in changes, or when dispatched by review-orchestrator.'
+description: 'Review code changes for vanilla-extract: .css.ts build-time rules and static extraction, choosing style vs styleVariants vs recipe vs sprinkles, composition, selectors and globalStyle limits, theme contracts and vars, runtime values with @vanilla-extract/dynamic, layers, containers, fonts, keyframes, and bundler plugin wiring. Use when asked to review vanilla-extract in changes.'
 argument-hint: 'Optional: commits, range, or files to focus on. Default: all changes not yet on the default branch, including uncommitted work.'
 ---
 
@@ -22,7 +22,7 @@ Follow the [review contract](../review-orchestrator/references/review-skill.md).
    - Config: the bundler plugin and its options (`identifiers`, `externals`, `processCss`). With webpack, the rule for the generated `.vanilla.css` files, and whether other CSS rules exclude it.
    - Lint: any vanilla-extract ESLint plugin, or `no-restricted-imports` rules for `.css.ts` files.
 3. **Review** the changes against the checklist ("Review rules").
-4. **Report** in the "Findings format" when dispatched by `review-orchestrator`, or as the "User report" when run directly by the user.
+4. **Report** as the "User report", or in the "Findings format" if the request asks for it.
 
 ## Severity guide
 

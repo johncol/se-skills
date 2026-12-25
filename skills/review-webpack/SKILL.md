@@ -1,6 +1,6 @@
 ---
 name: review-webpack
-description: 'Review code changes for webpack: mode and target split across client and server builds, DefinePlugin and env leaks, dev server exposure, output hashing and long-term caching, code splitting and chunk naming, tree shaking and sideEffects, source maps, resolve and aliases, loaders and plugins, native CSS, Module Federation, and version-gated options. Use when asked to review webpack in changes, or when dispatched by review-orchestrator.'
+description: 'Review code changes for webpack: mode and target split across client and server builds, DefinePlugin and env leaks, dev server exposure, output hashing and long-term caching, code splitting and chunk naming, tree shaking and sideEffects, source maps, resolve and aliases, loaders and plugins, native CSS, Module Federation, and version-gated options. Use when asked to review webpack in changes.'
 argument-hint: 'Optional: commits, range, or files to focus on. Default: all changes not yet on the default branch, including uncommitted work.'
 ---
 
@@ -21,7 +21,7 @@ Follow the [review contract](../review-orchestrator/references/review-skill.md).
    - Config: how the config is built (a framework base that is extended, several named configs, environment branches) and the plugins in use. Follow the existing extension pattern; do not suggest replacing the framework config.
    - Lint: any bundle-size check or build step in CI.
 3. **Review** the changes against the checklist ("Review rules").
-4. **Report** in the "Findings format" when dispatched by `review-orchestrator`, or as the "User report" when run directly by the user.
+4. **Report** as the "User report", or in the "Findings format" if the request asks for it.
 
 ## Severity guide
 

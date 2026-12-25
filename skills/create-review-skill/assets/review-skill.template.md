@@ -1,6 +1,6 @@
 ---
 name: review-{{domain}}
-description: 'Review code changes for {{domain summary}}: {{key topics, comma-separated}}. Use when asked to review {{domain title}} in changes, or when dispatched by review-orchestrator.'
+description: 'Review code changes for {{domain summary}}: {{key topics, comma-separated}}. Use when asked to review {{domain title}} in changes.'
 argument-hint: 'Optional: commits, range, or files to focus on. Default: all changes not yet on the default branch, including uncommitted work.'
 ---
 
@@ -18,7 +18,7 @@ Follow the [review contract](../review-orchestrator/references/review-skill.md).
    - Config: {{config files, options, and existing helpers that change what is valid or recommended}}.
    - Lint: {{lint plugins or checks that may already cover the checklist}}.
 3. **Review** the changes against the checklist ("Review rules").
-4. **Report** in the "Findings format" when dispatched by `review-orchestrator`, or as the "User report" when run directly by the user.
+4. **Report** as the "User report", or in the "Findings format" if the request asks for it.
 
 ## Severity guide
 

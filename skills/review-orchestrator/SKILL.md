@@ -51,7 +51,7 @@ When a signal is unclear, run the reviewer. An unneeded review costs less than a
    ```text
    You are a read-only code reviewer. Never edit, create, or delete files, and never commit.
    Read and follow <skills-dir>/<skill>/SKILL.md and the contract it references, <skills-dir>/review-orchestrator/references/review-skill.md.
-   You are dispatched by review-orchestrator: skip "Resolve changes" and use this scope.
+   The scope is already resolved, so skip "Resolve changes":
    Repo: <repo root>
    Diff command(s): <commands>
    Start with these files: <changed files that match this reviewer>
@@ -75,6 +75,4 @@ When a signal is unclear, run the reviewer. An unneeded review costs less than a
    - the reviewers skipped, and any that failed, with the reason,
    - the findings dropped in the check, one line each with the reason,
    - changed files that no reviewer covered, if any (e.g. a `Makefile`).
-7. **Stop.**
-   - Run directly by the user: print the report, then wait for the user to say which findings to fix, with any adjusted fixes. Do not fix anything until the user replies.
-   - Run by another skill: return the report and stop; the caller handles the next step.
+7. **Stop.** The review ends with the report. Do not fix anything as part of it.

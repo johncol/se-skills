@@ -1,6 +1,6 @@
 ---
 name: review-clean-code
-description: 'Review code changes for clean code: naming, function size and single responsibility, duplication, cohesion and coupling, simplicity, error handling and logging, compatibility of public contracts, testability and test quality, dead code, and comments. Language-agnostic. Use when asked to review code quality or clean code in changes, or when dispatched by review-orchestrator.'
+description: 'Review code changes for clean code: naming, function size and single responsibility, duplication, cohesion and coupling, simplicity, error handling and logging, compatibility of public contracts, testability and test quality, dead code, and comments. Language-agnostic. Use when asked to review code quality or clean code in changes.'
 argument-hint: 'Optional: commits, range, or files to focus on. Default: all changes not yet on the default branch, including uncommitted work.'
 ---
 
@@ -18,7 +18,7 @@ Follow the [review contract](../review-orchestrator/references/review-skill.md).
    - Config: existing helpers, constants, error types, and folder structure near the change. Suggest reusing them before writing new ones.
    - Lint: complexity, unused code, magic number, and naming rules already enforced.
 3. **Review** the changes against the checklist ("Review rules").
-4. **Report** in the "Findings format" when dispatched by `review-orchestrator`, or as the "User report" when run directly by the user.
+4. **Report** as the "User report", or in the "Findings format" if the request asks for it.
 
 ## Severity guide
 

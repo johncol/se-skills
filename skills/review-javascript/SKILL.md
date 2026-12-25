@@ -1,6 +1,6 @@
 ---
 name: review-javascript
-description: 'Review code changes for JavaScript: async and promises, error handling, language semantics and built-ins, language-level security (injection, prototype pollution, SSRF, unsafe randomness), modules (ESM and CJS), Node and browser runtime use, and compatibility with the repo targets. Use when asked to review JavaScript in changes, or when dispatched by review-orchestrator.'
+description: 'Review code changes for JavaScript: async and promises, error handling, language semantics and built-ins, language-level security (injection, prototype pollution, SSRF, unsafe randomness), modules (ESM and CJS), Node and browser runtime use, and compatibility with the repo targets. Use when asked to review JavaScript in changes.'
 argument-hint: 'Optional: commits, range, or files to focus on. Default: all changes not yet on the default branch, including uncommitted work.'
 ---
 
@@ -19,7 +19,7 @@ Follow the [review contract](../review-orchestrator/references/review-skill.md).
    - Config: Babel or SWC targets and `core-js`. Syntax (`??`, `?.`) is transpiled, but APIs (`toSorted`, `Object.groupBy`) need a polyfill or they fail at runtime. Also `type` and `exports` in `package.json`, and `module` and `lib` in `tsconfig.json` or `jsconfig.json`.
    - Lint: which ESLint rules and plugins (`eslint-plugin-n`, `unicorn`, `promise`, type-aware `typescript-eslint`) are enforced.
 3. **Review** the changes against the checklist ("Review rules").
-4. **Report** in the "Findings format" when dispatched by `review-orchestrator`, or as the "User report" when run directly by the user.
+4. **Report** as the "User report", or in the "Findings format" if the request asks for it.
 
 ## Severity guide
 

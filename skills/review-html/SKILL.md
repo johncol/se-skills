@@ -1,6 +1,6 @@
 ---
 name: review-html
-description: 'Review code changes for HTML: element choice for meaning and behaviour, valid content models and nesting, forms and input attributes, links, images and media attributes (srcset, sizes, loading, width/height), iframes, native platform features (dialog, popover, details, invoker commands), HTML injection, and the document head and resource hints. Use when asked to review HTML in changes, or when dispatched by review-orchestrator.'
+description: 'Review code changes for HTML: element choice for meaning and behaviour, valid content models and nesting, forms and input attributes, links, images and media attributes (srcset, sizes, loading, width/height), iframes, native platform features (dialog, popover, details, invoker commands), HTML injection, and the document head and resource hints. Use when asked to review HTML in changes.'
 argument-hint: 'Optional: commits, range, or files to focus on. Default: all changes not yet on the default branch, including uncommitted work.'
 ---
 
@@ -18,7 +18,7 @@ Follow the [review contract](../review-orchestrator/references/review-skill.md).
    - Config: the design-system components that render native elements, the image component or CDN helper, and the CSP (nonces, Trusted Types).
    - Lint: which `eslint-plugin-react` and `jsx-a11y` rules are enforced (e.g. `react/button-has-type`, `react/jsx-no-target-blank`, `react/iframe-missing-sandbox`).
 3. **Review** the changes against the checklist ("Review rules").
-4. **Report** in the "Findings format" when dispatched by `review-orchestrator`, or as the "User report" when run directly by the user.
+4. **Report** as the "User report", or in the "Findings format" if the request asks for it.
 
 ## Severity guide
 

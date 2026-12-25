@@ -13,7 +13,7 @@ Personal software engineering skills, meant to work in any repo and at any compa
   - `description` says what the skill does, then "Use when ...". Add `argument-hint` only if the skill takes input.
   - A `#` title, a one or two sentence intro, then short sections with sentence-case headings. If the skill reports back, the last section is `## Report`.
 - References between skills go one way, with no loops. `coding-conventions` and `writing-style` refer to no other skill.
-- A skill doesn't check who called it. The caller passes its extra rules in the request, and the skill says that the request wins. The one exception is the `review-*` skills, which report in one format to agents and another to users.
+- A skill doesn't check who called it. The caller passes its extra rules in the request, and the skill says that the request wins.
 - Other skills refer to some headings and step names. Search for them before renaming one.
 - All `review-*` skills follow [the shared review contract](skills/review-orchestrator/references/review-skill.md).
 

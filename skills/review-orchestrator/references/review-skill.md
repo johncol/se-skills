@@ -4,7 +4,7 @@ Shared rules for every `review-<domain>` skill and for `review-orchestrator`. Th
 
 ## Resolve changes
 
-If the orchestrator passed you a scope (files and diff commands), use it as-is and skip this section.
+If the request already gives the files and diff commands, use them as-is and skip this section.
 
 Otherwise, resolve the scope yourself:
 
@@ -47,7 +47,7 @@ Otherwise, resolve the scope yourself:
 
 ## Findings format
 
-Use this format when returning findings to `review-orchestrator` (agent-to-agent). Plain text, no headings, no intro, no summary.
+For findings that another agent will process; use it only when the request asks for it. Plain text, no headings, no intro, no summary.
 
 Severity (your skill's `Severity guide` gives examples for your domain):
 
@@ -73,7 +73,7 @@ detail: <optional: a longer snippet or explanation, only when the fix needs it>
 
 ## User report
 
-Use this format when showing findings to the user, both from `review-orchestrator` and from a review skill run on its own. Follow the `/writing-style` skill.
+The default format, for `review-orchestrator` and for every review skill. Follow the `/writing-style` skill.
 
 1. One line with the scope reviewed (base, range, or files) and the number of findings per severity.
 2. A table, sorted P1 → P2 → P3, then by file. Print it in full, every time, even for a single finding:

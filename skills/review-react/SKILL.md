@@ -1,6 +1,6 @@
 ---
 name: review-react
-description: 'Review code changes for React: render purity, state design, effects and cleanup, keys, custom hooks, context, memoization and React Compiler, Suspense and error boundaries, SSR and hydration safety, Server Components and Server Functions, security, testing, and version-gated APIs (React 18 and 19). Use when asked to review React in changes, or when dispatched by review-orchestrator.'
+description: 'Review code changes for React: render purity, state design, effects and cleanup, keys, custom hooks, context, memoization and React Compiler, Suspense and error boundaries, SSR and hydration safety, Server Components and Server Functions, security, testing, and version-gated APIs (React 18 and 19). Use when asked to review React in changes.'
 argument-hint: 'Optional: commits, range, or files to focus on. Default: all changes not yet on the default branch, including uncommitted work.'
 ---
 
@@ -24,7 +24,7 @@ Follow the [review contract](../review-orchestrator/references/review-skill.md).
    - Config: whether React Compiler is on (`babel-plugin-react-compiler` or a bundler loader, its `compilationMode` and `target`, `"use no memo"`), and the framework's data loading and client-only APIs.
    - Lint: which `eslint-plugin-react` and `eslint-plugin-react-hooks` rules are enforced, including the compiler rules (`purity`, `refs`, `immutability`, `set-state-in-effect`, `set-state-in-render`, `static-components`). When a rule is off or disabled in a comment, flag the pattern yourself.
 3. **Review** the changes against the checklist ("Review rules").
-4. **Report** in the "Findings format" when dispatched by `review-orchestrator`, or as the "User report" when run directly by the user.
+4. **Report** as the "User report", or in the "Findings format" if the request asks for it.
 
 ## Severity guide
 

@@ -1,6 +1,6 @@
 ---
 name: review-google-analytics
-description: 'Review code changes for Google Analytics and Google Tag Manager: dataLayer push shape and timing, the repo event schema and analytics manager, GA4 ecommerce events and params, naming and limits, duplicate or lost events and SPA page views, Consent Mode, PII, SSR safety, and script loading. Use when asked to review Google Analytics or GTM tracking in changes, or when dispatched by review-orchestrator.'
+description: 'Review code changes for Google Analytics and Google Tag Manager: dataLayer push shape and timing, the repo event schema and analytics manager, GA4 ecommerce events and params, naming and limits, duplicate or lost events and SPA page views, Consent Mode, PII, SSR safety, and script loading. Use when asked to review Google Analytics or GTM tracking in changes.'
 argument-hint: 'Optional: commits, range, or files to focus on. Default: all changes not yet on the default branch, including uncommitted work.'
 ---
 
@@ -18,7 +18,7 @@ Follow the [review contract](../review-orchestrator/references/review-skill.md).
    - Config: the repo's event schema. Find the central manager or helper, its event names, and its payload shape. That schema is the contract with the GTM container: judge new events against it, and against GA4 rules only where the payload goes straight to GA4. Note how consent is set up and who sends page views.
    - Lint: typed event maps or tests that already check payloads.
 3. **Review** the changes against the checklist ("Review rules").
-4. **Report** in the "Findings format" when dispatched by `review-orchestrator`, or as the "User report" when run directly by the user.
+4. **Report** as the "User report", or in the "Findings format" if the request asks for it.
 
 ## Severity guide
 

@@ -1,6 +1,6 @@
 ---
 name: review-contentful
-description: 'Review code changes for Contentful: delivery, preview, and management tokens and hosts, query efficiency (content_type, select, include, limit, pagination), rate limits, unresolved links and null safety, locales, generated types and content model changes, migrations, rich text rendering, Images API params, live preview, caching and webhooks, and custom Contentful apps (app-sdk). Use when asked to review Contentful in changes, or when dispatched by review-orchestrator.'
+description: 'Review code changes for Contentful: delivery, preview, and management tokens and hosts, query efficiency (content_type, select, include, limit, pagination), rate limits, unresolved links and null safety, locales, generated types and content model changes, migrations, rich text rendering, Images API params, live preview, caching and webhooks, and custom Contentful apps (app-sdk). Use when asked to review Contentful in changes.'
 argument-hint: 'Optional: commits, range, or files to focus on. Default: all changes not yet on the default branch, including uncommitted work.'
 ---
 
@@ -18,7 +18,7 @@ Follow the [review contract](../review-orchestrator/references/review-skill.md).
    - Config: how the repo creates clients, which variables select space, environment, host, and token, how components map to content types, how generated types are rebuilt, and where migrations live. Follow these patterns; do not suggest a second client or registry.
    - Lint: tests or CI checks that already cover content types or generated files.
 3. **Review** the changes against the checklist ("Review rules").
-4. **Report** in the "Findings format" when dispatched by `review-orchestrator`, or as the "User report" when run directly by the user.
+4. **Report** as the "User report", or in the "Findings format" if the request asks for it.
 
 ## Severity guide
 

@@ -1,6 +1,6 @@
 ---
 name: review-security
-description: 'Review code changes for security: access control and tenant isolation, authentication, sessions, OAuth and JWT, injection and XSS, SSRF, redirects and webhooks, CORS and CSP, secrets and data exposure, cryptography, file uploads, race conditions and rate limits, dependencies and supply chain, containers and infrastructure as code, and LLM features. Use when asked to review security in changes, or when dispatched by review-orchestrator.'
+description: 'Review code changes for security: access control and tenant isolation, authentication, sessions, OAuth and JWT, injection and XSS, SSRF, redirects and webhooks, CORS and CSP, secrets and data exposure, cryptography, file uploads, race conditions and rate limits, dependencies and supply chain, containers and infrastructure as code, and LLM features. Use when asked to review security in changes.'
 argument-hint: 'Optional: commits, range, or files to focus on. Default: all changes not yet on the default branch, including uncommitted work.'
 ---
 
@@ -19,7 +19,7 @@ Follow the [review contract](../review-orchestrator/references/review-skill.md).
    - Config: the existing auth middleware, permission helpers, validation schemas, sanitizers, HTTP client, secret store, and security headers. Suggest these before new ones.
    - Lint: which scanners run in CI (CodeQL, Semgrep, secret scanning, dependency audit, `eslint-plugin-security`, container or infrastructure scanners). Their silence does not prove that code is safe.
 3. **Review** the changes against the checklist ("Review rules").
-4. **Report** in the "Findings format" when dispatched by `review-orchestrator`, or as the "User report" when run directly by the user.
+4. **Report** as the "User report", or in the "Findings format" if the request asks for it.
 
 ## Severity guide
 
